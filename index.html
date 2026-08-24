@@ -1,58 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
   <title>Trading Workspace</title>
 
   <link rel="stylesheet" href="style.css">
 
-  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+  <script
+    src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js">
+  </script>
+
 </head>
 
 <body>
 
   <h1>Trading Workspace</h1>
+
+
+  <!-- Trading Pair -->
+
   <select id="symbol-select">
-    <option value="BTCUSDT">BTCUSDT</option>
-    <option value="ETHUSDT">ETHUSDT</option>
-    <option value="SOLUSDT">SOLUSDT</option>
+
+    <option value="BTCUSDT">
+      BTCUSDT
+    </option>
+
+    <option value="ETHUSDT">
+      ETHUSDT
+    </option>
+
+    <option value="SOLUSDT">
+      SOLUSDT
+    </option>
+
   </select>
+
+
+  <!-- Timeframe -->
 
   <select id="timeframe-select">
-      <option value="1m">1m</option>
-      <option value="15m">15m</option>
-      <option value="1h">1h</option>
-      <option value="4h">4h</option>
-      <option value="1d">1d</option>
-      <option value="1w">1w</option>
-      <option value="1M">1M</option>
-      <option value="1Y">1Y</option>
+
+    <option value="1m">1m</option>
+
+    <option value="15m">15m</option>
+
+    <option value="1h">1h</option>
+
+    <option value="4h">4h</option>
+
+    <option value="1d">1d</option>
+
+    <option value="1w">1w</option>
+
+    <option value="1M">1M</option>
+
+    <option value="1Y">1Y</option>
+
   </select>
+
+
+  <!-- Chart -->
+
   <div id="chart"></div>
 
- <div id="paper-trading">
-  <p>Type: <span id="position-type">NONE</span></p>
 
-  <p>Balance: <span id="balance">1000</span> USDT</p>
+  <!-- Paper Trading -->
 
-  <p>Position: <span id="position">0</span> BTC</p>
-  
-  <p>Entry Price: <span id="entry-price">0</span></p>
+  <div id="paper-trading">
 
-  <p>PnL: <span id="pnl">0</span></p>
+    <p>
+      Type:
+      <span id="position-type">NONE</span>
+    </p>
 
-  
-  <button id="long-btn">LONG</button>
-  <button id="short-btn">SHORT</button>
-  <button id="close-btn">CLOSE</button>
-</div>
+    <p>
+      Balance:
+      <span id="balance">1000</span> USDT
+    </p>
 
-<script src="js/api.js"></script>
-<script src="app.js"></script>
+    <p>
+      Position:
+      <span id="position">0</span> BTC
+    </p>
+
+    <p>
+      Entry Price:
+      <span id="entry-price">0</span>
+    </p>
+
+    <p>
+      PnL:
+      <span id="pnl">0</span> USDT
+    </p>
+
+
+    <!-- Leverage -->
+
+    <div id="leverage-control">
+
+      <label for="leverage-input">
+        Leverage
+      </label>
+
+      <input
+        id="leverage-input"
+        type="number"
+        min="1"
+        max="125"
+        step="1"
+        value="5"
+      >
+
+      <span>x</span>
+
+    </div>
+
+
+    <!-- Trading Buttons -->
+
+    <div id="trading-buttons">
+
+      <button id="long-btn">
+        ⌨ A<br>
+        LONG
+      </button>
+
+      <button id="short-btn">
+        ⌨ S<br>
+        SHORT
+      </button>
+
+      <button id="close-btn">
+        ⌨ D<br>
+        CLOSE
+      </button>
+
+    </div>
+
+
+    <!-- Keyboard Hint -->
+
+    <p id="shortcut-hint">
+      F: Leverage
+    </p>
+
+  </div>
+
+
+  <!-- JavaScript -->
+
+  <script src="js/api.js"></script>
+
+  <script src="app.js"></script>
 
 </body>
+
 </html>
-</body>
-</html>
-  

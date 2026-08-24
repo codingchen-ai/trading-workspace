@@ -9,7 +9,7 @@ let pnl = 0;
 let trades = [];
 let margin = 0;
 
-let leverage = 1;
+let leverage = 5;
 
 let notionalValue = 0;
 
@@ -337,3 +337,74 @@ function calculateEMA(data, period) {
 
     return ema;
 }
+
+// ================================
+// Keyboard Shortcuts
+// ================================
+
+const leverageInput =
+  document.getElementById("leverage-input");
+
+document.addEventListener("keydown", function(event) {
+
+  // 如果目前正在輸入文字/數字，
+  // 不觸發交易快捷鍵
+  if (
+    event.target.tagName === "INPUT" ||
+    event.target.tagName === "TEXTAREA" ||
+    event.target.tagName === "SELECT"
+  ) {
+    return;
+  }
+
+  // A = LONG
+  if (event.key.toLowerCase() === "a") {
+    openLong();
+    return;
+  }
+
+  // S = SHORT
+  if (event.key.toLowerCase() === "s") {
+    openShort();
+    return;
+  }
+
+  // D = CLOSE
+  if (event.key.toLowerCase() === "d") {
+    closePosition();
+    return;
+  }
+
+  // F = Focus Leverage
+  if (event.key.toLowerCase() === "f") {
+
+    leverageInput.focus();
+    leverageInput.select();
+
+    return;
+  }
+});
+
+// ================================
+// Leverage Control
+// ================================
+
+leverageInput.addEventListener(
+  "input",
+  function () {
+
+    let value =
+      Number(leverageInput.value);
+
+    if (value < 1) {
+      value = 1;
+    }
+
+    if (value > 125) {
+      value = 125;
+    }
+
+    leverage = value;
+
+  }
+);
